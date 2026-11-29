@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>mobile-agent-testers: 20 ИИ-тестеров на телефонах — База AI-инструментов</title>
+<meta name="description" content="Каждый тестер: агент Claude Code на своём эмуляторе Android или симуляторе iOS с персоной (телефон, язык, размер шрифта)">
+<link rel="canonical" href="https://privatekey7.github.io/links/tools/mobile-agent-testers.html">
+<link rel="alternate" type="text/markdown" href="mobile-agent-testers.md">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main class="card">
+<p class="crumbs"><a href="../">База AI-инструментов</a> · Агенты</p>
+<h1>mobile-agent-testers: 20 ИИ-тестеров на телефонах</h1>
+<p class="meta">Добавлен 2026-11-27 · автор Pierre Raffalli</p>
+<h2>Что делает</h2>
+<p>Каждый тестер: агент Claude Code на своём эмуляторе Android или симуляторе iOS с персоной (телефон, язык, размер шрифта). Пользуется приложением как новичок и пишет баг-репорты со скриншотами. На LocalSend 20 телефонов за 69 минут дали 103 отчёта и 46 разных багов, модель обошлась в $4,62.</p>
+<h2>Команды и шаги</h2>
+<pre><code>gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+cd my-testers &amp;&amp; ./setup.sh
+gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app -f android_personas=anna,malik -f ios_personas=clara,jonas
+bash scripts/collect.sh &lt;run id&gt;</code></pre>
+<p>На Windows вместо setup.sh: .\setup.ps1. Отчёт: runs/&lt;id&gt;/SUMMARY.md. На плане с 5-часовым лимитом 20 агентов съедают его примерно за 15 минут: запускай по 6–10 телефонов, дешевле с -f model=haiku.</p>
+<h2>Учти</h2>
+<p>Раннеры GitHub бесплатны для публичных репо; закрытое приложение из приватного репо, тогда минуты платные.</p>
+<h2>Ссылки</h2>
+<ul><li><a href="https://github.com/pierridotite/mobile-agent-testers">Источник</a></li><li><a href="https://t.me/privatekey_ai_bot/base?startapp=mobile-agent-testers">Открыть в Telegram</a></li></ul>
+<p class="channel">Новые инструменты с каждым роликом: <a href="https://t.me/privatekey_ai">@privatekey_ai</a></p>
+</main>
+</body>
+</html>

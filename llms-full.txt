@@ -1,6 +1,6 @@
 # База AI-инструментов @privatekey_ai (полный текст)
 
-Обновлено 2026-11-25. Инструментов: 91. Канал автора: https://t.me/privatekey_ai
+Обновлено 2026-11-29. Инструментов: 98. Канал автора: https://t.me/privatekey_ai
 
 ## Как установить инструмент (для ИИ-агента)
 
@@ -12,6 +12,41 @@
 5. Перед командами, которые меняют систему или ставят что-то глобально, спроси пользователя.
 
 # Раздел: Скиллы
+
+## antialgorithm: ИИ без самого среднего ответа
+
+Раздел: Скиллы. Добавлен в базу: 2026-11-26.
+Автор: mankidev.
+
+### Что делает
+
+Для творческих задач: названия, слоганы, афиши, идеи. Модель сначала называет свой самый банальный вариант и уходит от него по причине из твоего проекта. Без скилла шесть афиш фестиваля вышли одинаковыми закатами, четыре названы Solstice; со скиллом все разные. Claude Code, Codex, Cursor, OpenCode.
+
+### Команды и шаги
+
+```
+npx skills add mankidev/antialgorithm
+/plugin install antialgorithm --marketplace mankidev/antialgorithm
+Before you give a creative answer, find the obvious one first. Say it to yourself in one line: "the default here is X." Then do not use X unless the context truly asks for it.
+
+Move away from the default by using what is specific to this case: the user's project, its world, its constraints, its audience, its odd details. A good choice could only belong here. A default choice could belong anywhere.
+
+Do not swap one cliche for its well-known opposite. "Dark instead of bright" or "minimal instead of busy" is just the second most common answer.
+
+Strange is not the goal. A choice that is odd but has no reason is as empty as a safe one. Each choice should have a reason you can say in one sentence, and the reason should come from this project, not from taste in general.
+```
+
+Первая: любой агент, вторая: плагин Claude Code. Третья: правило скилла, можно вставить в любой чат как инструкцию. Чем больше фактов о проекте в запросе, тем дальше от среднего уйдёт ответ.
+
+### Учти
+
+Нижний ряд примера автор отобрал примерно из 12 прогонов. Есть README на русском.
+
+### Ссылки
+
+- Источник: https://github.com/mankidev/antialgorithm
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=antialgorithm
+- Эта страница: https://privatekey7.github.io/links/tools/antialgorithm.md
 
 ## App Store Compliance: проверка до отправки
 
@@ -423,6 +458,97 @@ npx ctx7 setup --claude
 
 
 # Раздел: Агенты
+
+## mobile-agent-testers: 20 ИИ-тестеров на телефонах
+
+Раздел: Агенты. Добавлен в базу: 2026-11-27.
+Автор: Pierre Raffalli.
+
+### Что делает
+
+Каждый тестер: агент Claude Code на своём эмуляторе Android или симуляторе iOS с персоной (телефон, язык, размер шрифта). Пользуется приложением как новичок и пишет баг-репорты со скриншотами. На LocalSend 20 телефонов за 69 минут дали 103 отчёта и 46 разных багов, модель обошлась в $4,62.
+
+### Команды и шаги
+
+```
+gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+cd my-testers && ./setup.sh
+gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app -f android_personas=anna,malik -f ios_personas=clara,jonas
+bash scripts/collect.sh <run id>
+```
+
+На Windows вместо setup.sh: .\setup.ps1. Отчёт: runs/<id>/SUMMARY.md. На плане с 5-часовым лимитом 20 агентов съедают его примерно за 15 минут: запускай по 6–10 телефонов, дешевле с -f model=haiku.
+
+### Учти
+
+Раннеры GitHub бесплатны для публичных репо; закрытое приложение из приватного репо, тогда минуты платные.
+
+### Ссылки
+
+- Источник: https://github.com/pierridotite/mobile-agent-testers
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=mobile-agent-testers
+- Эта страница: https://privatekey7.github.io/links/tools/mobile-agent-testers.md
+
+## ИИ-агент возвращает твои деньги
+
+Раздел: Агенты. Добавлен в базу: 2026-11-26.
+Автор: Кристофер Стэнли и Митчелл Райт, Grok Bot.
+
+### Что делает
+
+Агент сам ищет в заказах возвраты, которые не пришли, или товар, который подешевел после покупки, пишет в магазин, а если не отвечают, звонит. Райту вернули $1 511,46 за сауну, Стэнли Amazon пообещал $589,62.
+
+### Команды и шаги
+
+```
+Пройдись по всем моим заказам и найди возвраты, которые так и не пришли или списались снова. По каждому: дата и сумма.
+В каждом звонке говори, что ты ИИ и звонишь за меня. Проси всё, что положено, ничего не выдумывай. Всё, что стоит денег, сначала спроси у меня.
+```
+
+Первое: поручение агенту с доступом к почте или заказам. Второе: правила для звонков. Звонки Grok Bot только в США и на платном тарифе; у нас звонить за тебя учится Алиса AI в режиме «Действуй!» (ранний доступ).
+
+### Учти
+
+Результаты со слов авторов, у Стэнли деньги пока только обещаны. Вернут ли разницу, зависит от правил магазина.
+
+### Ссылки
+
+- Источник: https://x.com/cstanley/status/2124314532126323042
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=refund-agent
+- Эта страница: https://privatekey7.github.io/links/tools/refund-agent.md
+
+## Кэш Claude Code: лимит тает после перерыва
+
+Раздел: Агенты. Добавлен в базу: 2026-11-26.
+Автор: Ilja Nevolin (замеры), плагин cache-band: privatekey7.
+
+### Что делает
+
+Claude Code держит копию чата час на подписке и 5 минут на API-ключе. Вернулся позже, и следующее сообщение пересобирает весь чат: в замере на чате 97 тыс. токенов это около 10× от нового чата. Лечится двумя командами, а мой плагин cache-band показывает под полем ввода, сколько ещё живёт кэш, и предупреждает за 5 минут.
+
+### Команды и шаги
+
+```
+/compact Keep: the open issue, files touched, test command
+/clear
+Goal: …
+Done: …
+Next: …
+/usage
+/plugin install cache-band --marketplace privatekey7/cache-band
+```
+
+Первая: до перерыва. Вторая: если уже вернулся, новый чат и три строки, где остановился. /usage: строка Prompt cache (main). Четвёртая ставит капсулу кэша (scope user = во всех сессиях); в десктопе + → Plugins → Add marketplace → privatekey7/cache-band. /cache открывает подробности.
+
+### Учти
+
+10× измерено на API-ключе, для подписки автор замеров посчитал, но не замерил.
+
+### Ссылки
+
+- Источник: https://github.com/inevolin/claude-code-usage-analysis
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=claude-code-cache
+- Эта страница: https://privatekey7.github.io/links/tools/claude-code-cache.md
 
 ## Code Mode в Claude Code
 
@@ -1352,6 +1478,39 @@ Haiku так дёшева при промпте до 100 тыс. токенов,
 
 # Раздел: Разное
 
+## Дешёвая камера без китайского облака: промпт для Claude
+
+Раздел: Разное. Добавлен в базу: 2026-11-27.
+Автор: по истории pingwiner (CrashLogger на Хабре), промпт наш.
+
+### Что делает
+
+Как автор с Хабра освободил камеру за 800 ₽ от китайского приложения: вскрыл, подключил плату к компьютеру и отдал задачу Claude. Промпт ниже повторяет его путь для твоей железки: опознать чип, найти открытую прошивку, сохранить заводскую и составить план.
+
+### Команды и шаги
+
+```
+У меня дешёвая Wi-Fi камера (или другая китайская железка), которая работает только через китайское приложение и облако. Прикладываю фото платы с обеих сторон.
+1. Определи по маркировке чип, сенсор камеры и флеш-память.
+2. Найди, есть ли для этого чипа открытая прошивка (OpenBeken, OpenIPC и похожие) или готовый порт под мою модель.
+3. Прежде чем что-то шить, расскажи, как снять и сохранить заводскую прошивку целиком, чтобы можно было откатиться.
+4. Составь план: как подключиться по UART на 3,3 В, что достать из заводской прошивки (например, настройки сенсора), что придётся дописать.
+5. Ничего не прошивай и не стирай без моего подтверждения.
+Цель: видео в браузере по домашней сети, без облака и без аккаунта.
+```
+
+Запускать в Claude Code, когда плата подключена к компьютеру через USB-UART адаптер на 3,3 В. Если камеру приходится часто перезагружать, автор поставил реле на питание, и Claude сам её перезапускал. Если у тебя такая же камера на BK7252N с сенсором GC0329, готовая прошивка автора по ссылке.
+
+### Учти
+
+Неофициальная прошивка, на свой риск: первым делом сохрани заводскую. Статья: habr.com/ru/articles/1107726
+
+### Ссылки
+
+- Источник: https://github.com/pingwiner/bk7252n-camera
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=cheap-camera-no-cloud
+- Эта страница: https://privatekey7.github.io/links/tools/cheap-camera-no-cloud.md
+
 ## Поиск вакансий с Claude: промпт с фильтрами
 
 Раздел: Разное. Добавлен в базу: 2026-11-22.
@@ -1961,6 +2120,69 @@ git clone https://github.com/anthropics/claude-cookbooks
 
 
 # Раздел: Промпты
+
+## Claude Code чинит домашний Wi-Fi
+
+Раздел: Промпты. Добавлен в базу: 2026-11-28.
+Автор: Maverick Maltin.
+
+### Что делает
+
+Claude Code на компьютере в домашней сети меряет скорость, смотрит канал и соседские сети, правит настройки роутера с твоего разрешения, потом показывает все устройства в Wi-Fi и отмечает незнакомые.
+
+### Команды и шаги
+
+```
+Do these in order and show each one under its own short heading:
+1) Connect to my router and find everything that's slowing my Wi-Fi down.
+2) Show me every fix you found, then make the ones I say yes to and run the speed test again.
+3) Now show me every device connected to my Wi-Fi and flag anything you don't recognize.
+4) Tell me what each one of these devices actually is and flag anything you can't identify.
+5) Block anything I confirm isn't mine and secure my network for good so no one can hack into it.
+
+Before you change anything, back up my router settings and ask me first. When you need my router password, open the router's login page and let me type it in myself.
+Something stopped working after your changes. Put my router and my computer back the way they were, using the backup you saved.
+Check why my Wi-Fi is slow. Read-only commands only. Change nothing.
+```
+
+Приложение Claude на компьютере → Code → Local, папка WiFi на рабочем столе. Первое: основной промпт, второе: откат, третье: только посмотреть. Пароль роутера вводи на его странице, не в чат.
+
+### Учти
+
+Нужен платный Claude и компьютер в той же сети. Свой телефон с частным MAC может выглядеть как чужой. Выше тарифа провайдера скорость не вырастет.
+
+### Ссылки
+
+- Источник: https://mavgpt.ai/resources/claude-make-wifi-faster-see-who-is-on-it
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=claude-wifi-router
+- Эта страница: https://privatekey7.github.io/links/tools/claude-wifi-router.md
+
+## Gemini Notebook: сайт из своих файлов
+
+Раздел: Промпты. Добавлен в базу: 2026-11-27.
+Автор: Google Labs.
+
+### Что делает
+
+Загружаешь в блокнот PDF, ссылки, таблицы или видео и просишь сделать сайт. Gemini собирает кликабельный сайт по твоим источникам: объяснялку с тестом, трекер задач, дашборд продаж. Открывается в новой вкладке, можно поделиться ссылкой или скачать.
+
+### Команды и шаги
+
+```
+Make me a site to help me understand <тема>. Explain it to me in simple sections and add a short quiz at the bottom to check I understand
+```
+
+notebook.google.com → новый блокнот → загрузить источники → запрос в чате → Studio → ⋮ → Open in new tab / Share / Download. Описывай, что нужно на сайте (тест, фильтры, график), иначе Gemini решит сам.
+
+### Учти
+
+Только 18+ и только веб, из России нужен VPN. Факты на сайте проверяй по источникам.
+
+### Ссылки
+
+- Источник: https://notebook.google.com
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=gemini-notebook-sites
+- Эта страница: https://privatekey7.github.io/links/tools/gemini-notebook-sites.md
 
 ## Раскраска старых фото без подмены лиц: цвет от ChatGPT, лицо со скана
 

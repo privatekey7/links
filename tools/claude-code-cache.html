@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>Кэш Claude Code: лимит тает после перерыва — База AI-инструментов</title>
+<meta name="description" content="Claude Code держит копию чата час на подписке и 5 минут на API-ключе">
+<link rel="canonical" href="https://privatekey7.github.io/links/tools/claude-code-cache.html">
+<link rel="alternate" type="text/markdown" href="claude-code-cache.md">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main class="card">
+<p class="crumbs"><a href="../">База AI-инструментов</a> · Агенты</p>
+<h1>Кэш Claude Code: лимит тает после перерыва</h1>
+<p class="meta">Добавлен 2026-11-26 · автор Ilja Nevolin (замеры), плагин cache-band: privatekey7</p>
+<h2>Что делает</h2>
+<p>Claude Code держит копию чата час на подписке и 5 минут на API-ключе. Вернулся позже, и следующее сообщение пересобирает весь чат: в замере на чате 97 тыс. токенов это около 10× от нового чата. Лечится двумя командами, а мой плагин cache-band показывает под полем ввода, сколько ещё живёт кэш, и предупреждает за 5 минут.</p>
+<h2>Команды и шаги</h2>
+<pre><code>/compact Keep: the open issue, files touched, test command
+/clear
+Goal: …
+Done: …
+Next: …
+/usage
+/plugin install cache-band --marketplace privatekey7/cache-band</code></pre>
+<p>Первая: до перерыва. Вторая: если уже вернулся, новый чат и три строки, где остановился. /usage: строка Prompt cache (main). Четвёртая ставит капсулу кэша (scope user = во всех сессиях); в десктопе + → Plugins → Add marketplace → privatekey7/cache-band. /cache открывает подробности.</p>
+<h2>Учти</h2>
+<p>10× измерено на API-ключе, для подписки автор замеров посчитал, но не замерил.</p>
+<h2>Ссылки</h2>
+<ul><li><a href="https://github.com/inevolin/claude-code-usage-analysis">Источник</a></li><li><a href="https://t.me/privatekey_ai_bot/base?startapp=claude-code-cache">Открыть в Telegram</a></li></ul>
+<p class="channel">Новые инструменты с каждым роликом: <a href="https://t.me/privatekey_ai">@privatekey_ai</a></p>
+</main>
+</body>
+</html>

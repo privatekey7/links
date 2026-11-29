@@ -2,7 +2,7 @@
 
 > Скиллы, MCP-серверы, агенты и утилиты из роликов Telegram-канала https://t.me/privatekey_ai про Claude Code и вайбкодинг: что делает каждый инструмент, команды установки и что учесть. Русский язык.
 
-Обновлено 2026-11-25. Инструментов: 91. Вся база одним файлом: https://privatekey7.github.io/links/llms-full.txt
+Обновлено 2026-11-29. Инструментов: 98. Вся база одним файлом: https://privatekey7.github.io/links/llms-full.txt
 
 ## Как установить инструмент (для ИИ-агента)
 
@@ -15,6 +15,7 @@
 
 ## Скиллы
 
+- [antialgorithm: ИИ без самого среднего ответа](https://privatekey7.github.io/links/tools/antialgorithm.md): Для творческих задач: названия, слоганы, афиши, идеи
 - [App Store Compliance: проверка до отправки](https://privatekey7.github.io/links/tools/app-store-compliance.md): В 2025 Apple отклонила 2 млн заявок из 9,1 млн
 - [Modern Web Guidance: агент пишет современный веб-код](https://privatekey7.github.io/links/tools/modern-web-guidance.md): Навык для кодовых агентов: когда агент пишет веб-код, он подтягивает актуальные приёмы платформы вместо старого JavaScript
 - [Socratic Tutor: ИИ-репетитор без готовых ответов](https://privatekey7.github.io/links/tools/socratic-tutor.md): Текстовый навык: включает в Claude Code или в обычном чате режим строгого репетитора
@@ -35,6 +36,9 @@
 
 ## Агенты
 
+- [mobile-agent-testers: 20 ИИ-тестеров на телефонах](https://privatekey7.github.io/links/tools/mobile-agent-testers.md): Каждый тестер: агент Claude Code на своём эмуляторе Android или симуляторе iOS с персоной (телефон, язык, размер шрифта)
+- [ИИ-агент возвращает твои деньги](https://privatekey7.github.io/links/tools/refund-agent.md): Агент сам ищет в заказах возвраты, которые не пришли, или товар, который подешевел после покупки, пишет в магазин, а если не отвечают, звонит
+- [Кэш Claude Code: лимит тает после перерыва](https://privatekey7.github.io/links/tools/claude-code-cache.md): Claude Code держит копию чата час на подписке и 5 минут на API-ключе
 - [Code Mode в Claude Code](https://privatekey7.github.io/links/tools/claude-code-mode.md): Вместо десятка шагов по одному Claude сразу пишет маленький скрипт и гоняет всё разом
 - [Аудит CLAUDE.md: /doctor prompt-audit](https://privatekey7.github.io/links/tools/prompt-audit.md): Flavio Copes считал свою инструкцию на 107 строк нормальной, а команда нашла в ней 10 проблем: пути, которых нет, противоречия и правила под старые модели
 - [Правило для агента-покупателя: 72 яйца больше не придут](https://privatekey7.github.io/links/tools/agent-shopper-rule.md): Мэтт отдал ИИ-агенту список продуктов, оплатил корзину не глядя и получил 72 яйца, которых в списке не было
@@ -79,6 +83,7 @@
 
 ## Разное
 
+- [Дешёвая камера без китайского облака: промпт для Claude](https://privatekey7.github.io/links/tools/cheap-camera-no-cloud.md): Как автор с Хабра освободил камеру за 800 ₽ от китайского приложения: вскрыл, подключил плату к компьютеру и отдал задачу Claude
 - [Поиск вакансий с Claude: промпт с фильтрами](https://privatekey7.github.io/links/tools/claude-job-hunt.md): Джами сокращают 31 декабря
 - [Headswap: Android Auto, Яндекс Навигатор и Алиса на магнитоле с Baidu CarLife](https://privatekey7.github.io/links/tools/headswap.md): Приложение для Android-телефона
 - [xj-scanner: ИИ-агент читает старый Jeep через Arduino за 3 доллара](https://privatekey7.github.io/links/tools/xj-scanner.md): Три провода от диагностического разъёма старого Jeep к Arduino Nano, плата в ноутбук
@@ -103,6 +108,8 @@
 
 ## Промпты
 
+- [Claude Code чинит домашний Wi-Fi](https://privatekey7.github.io/links/tools/claude-wifi-router.md): Claude Code на компьютере в домашней сети меряет скорость, смотрит канал и соседские сети, правит настройки роутера с твоего разрешения, потом показывает все устройства в Wi-Fi и отмечает незнакомые
+- [Gemini Notebook: сайт из своих файлов](https://privatekey7.github.io/links/tools/gemini-notebook-sites.md): Загружаешь в блокнот PDF, ссылки, таблицы или видео и просишь сделать сайт
 - [Раскраска старых фото без подмены лиц: цвет от ChatGPT, лицо со скана](https://privatekey7.github.io/links/tools/photo-color-transfer.md): ChatGPT красиво раскрашивает старые фото, но перерисовывает их: меняет лица, дорисовывает людей и предметы
 - [FABLE: как Claude снял клип за 9 часов (полный разбор)](https://privatekey7.github.io/links/tools/fable-clip-report.md): Открытый отчёт о том, как Claude в Claude Code за 8 ч 47 мин сделал 4-минутный клип: план, текст песни, 13 декораций кодом в SVG, промпты к GPT Image и Seedance, отбор дублей, монтаж
 - [Таблица Отани: мечта → 64 дела → 3 задачи на сегодня](https://privatekey7.github.io/links/tools/ohtani-chart.md): Отани в 16 лет вписал в центр таблицы 9×9 мечту, вокруг 8 направлений, на каждое 8 дел: всего 64 действия, среди них «подбирать мусор» и «читать книги» ради удачи
