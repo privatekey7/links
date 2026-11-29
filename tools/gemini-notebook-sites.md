@@ -22,5 +22,6 @@ notebook.google.com → новый блокнот → загрузить ист�
 ## Ссылки
 
 - Источник: https://notebook.google.com
+- Ролик: https://youtube.com/shorts/X9q3HHnTGro (Скидываешь скучные документы и ссылки, пишешь пару фраз и через несколько минут получаешь готовый интерактивный сайт)
 - Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=gemini-notebook-sites
 - Эта страница: https://privatekey7.github.io/links/tools/gemini-notebook-sites.md

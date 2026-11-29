@@ -30,5 +30,6 @@ Strange is not the goal. A choice that is odd but has no reason is as empty as a
 ## Ссылки
 
 - Источник: https://github.com/mankidev/antialgorithm
+- Ролик: https://youtube.com/shorts/Jiq6s9_tl_k (Шесть раз просишь нарисовать афишу музыкального фестиваля, и шесть раз получаешь один и тот же фиолетовый закат)
 - Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=antialgorithm
 - Эта страница: https://privatekey7.github.io/links/tools/antialgorithm.md

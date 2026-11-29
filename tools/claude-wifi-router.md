@@ -31,5 +31,6 @@ Check why my Wi-Fi is slow. Read-only commands only. Change nothing.
 ## Ссылки
 
 - Источник: https://mavgpt.ai/resources/claude-make-wifi-faster-see-who-is-on-it
+- Ролик: https://youtube.com/shorts/hBMj2b0eZY4 (Домашний Wi-Fi тормозил два года, пока один запрос не разогнал его больше чем вдвое и не нашёл в сети чужие устройства)
 - Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=claude-wifi-router
 - Эта страница: https://privatekey7.github.io/links/tools/claude-wifi-router.md

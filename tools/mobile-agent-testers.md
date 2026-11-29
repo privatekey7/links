@@ -25,5 +25,6 @@ bash scripts/collect.sh <run id>
 ## Ссылки
 
 - Источник: https://github.com/pierridotite/mobile-agent-testers
+- Ролик: https://youtube.com/shorts/LwAzq7IirlM (Двадцать виртуальных телефонов за час нашли в приложении сорок шесть реальных багов, и всё это обошлось меньше пяти долларов)
 - Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=mobile-agent-testers
 - Эта страница: https://privatekey7.github.io/links/tools/mobile-agent-testers.md

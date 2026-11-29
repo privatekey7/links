@@ -28,5 +28,6 @@
 ## Ссылки
 
 - Источник: https://github.com/pingwiner/bk7252n-camera
+- Ролик: https://youtube.com/shorts/mAyjbeb85HY (Камера за восемьсот рублей обещала HD, а внутри оказались жалкие ноль три мегапикселя и отправка видео в китайское облако)
 - Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=cheap-camera-no-cloud
 - Эта страница: https://privatekey7.github.io/links/tools/cheap-camera-no-cloud.md

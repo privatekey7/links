@@ -23,5 +23,6 @@
 ## Ссылки
 
 - Источник: https://x.com/cstanley/status/2124314532126323042
+- Ролик: https://youtube.com/shorts/nxxzNZ_xNpk (Магазин вернул парню полторы тысячи долларов, потому что за него туда сам позвонил робот)
 - Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=refund-agent
 - Эта страница: https://privatekey7.github.io/links/tools/refund-agent.md

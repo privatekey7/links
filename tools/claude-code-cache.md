@@ -28,5 +28,6 @@ Next: …
 ## Ссылки
 
 - Источник: https://github.com/inevolin/claude-code-usage-analysis
+- Ролик: https://youtube.com/shorts/pZZyHZLr-E8 (Ушёл на обед, вернулся в тот же чат, и одно короткое сообщение съело лимит как десять)
 - Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=claude-code-cache
 - Эта страница: https://privatekey7.github.io/links/tools/claude-code-cache.md
