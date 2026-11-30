@@ -1,6 +1,6 @@
 # База AI-инструментов @privatekey_ai (полный текст)
 
-Обновлено 2026-11-29. Инструментов: 98. Канал автора: https://t.me/privatekey_ai
+Обновлено 2026-11-30. Инструментов: 101. Канал автора: https://t.me/privatekey_ai
 
 ## Как установить инструмент (для ИИ-агента)
 
@@ -459,6 +459,34 @@ npx ctx7 setup --claude
 
 
 # Раздел: Агенты
+
+## Бесплатный сброс лимита Codex: где нажать и когда не тратить
+
+Раздел: Агенты. Добавлен в базу: 2026-11-30.
+Автор: OpenAI (Тибо, Thibault Sottiaux, отвечает за Codex; пост 26.11.2026).
+
+### Что делает
+
+После ошибки биллинга GPT-6.2 Astra упирается в лимит на 40 % быстрее, Sol на 25 %. В извинение всем на Go, Plus, Pro и Business положили один бесплатный сброс лимита. Сам он не срабатывает, его надо нажать.
+
+### Команды и шаги
+
+```
+/usage
+```
+
+Приложение ChatGPT/Codex на компьютере: Settings → Usage & billing → «1 reset available» → Use reset. Codex CLI: /usage → Redeem reset. Работает, только если в лимите осталось меньше 80 %. Сброс сдвигает дату недельного обновления, поэтому не жать накануне обычного сброса. Рутину выгоднее гнать на Sol: он подорожал меньше.
+
+### Учти
+
+Срок жизни сброса смотреть в Usage. С декабря лимиты ChatGPT и Codex станут общими в токенах, экран может поменяться.
+
+### Ссылки
+
+- Источник: https://help.openai.com/en/articles/20001498-how-resets-work-in-codex
+- Ролик: https://youtube.com/shorts/o6ZLFC92yg0 (Лимит твоей подписки начал сгорать на сорок процентов быстрее, но разработчики молча выдали каждому бесплатный сброс.)
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=codex-banked-reset
+- Эта страница: https://privatekey7.github.io/links/tools/codex-banked-reset.md
 
 ## mobile-agent-testers: 20 ИИ-тестеров на телефонах
 
@@ -2125,6 +2153,65 @@ git clone https://github.com/anthropics/claude-cookbooks
 
 
 # Раздел: Промпты
+
+## Промпт: ИИ находит, чем забит диск, и сам ничего не удаляет
+
+Раздел: Промпты. Добавлен в базу: 2026-11-30.
+Автор: Рафаэл Фернандес (Rafael Fernandes Lopes); вариант с Mole от Ansub Khan.
+
+### Что делает
+
+Одна фраза в Claude или ChatGPT: найди, что можно удалить без вреда, составь список с размерами и ничего не удаляй, пока не попрошу. Доступ к папкам не даёшь, ИИ присылает команды только на чтение, ты запускаешь их сам и вставляешь вывод. Так автор вернул на Mac 94,5 ГБ.
+
+### Команды и шаги
+
+```
+Мне нужно освободить место на компьютере (Windows). Найди файлы или папки, которые можно удалить без вреда (например, системные логи, кэш и папки node_modules), и составь их список с размером каждой (НИЧЕГО НЕ УДАЛЯЙ, ПОКА Я НЕ ПОПРОШУ). Доступ к папкам не проси. Дай мне команды PowerShell, которые только читают, я запущу их сам и пришлю вывод.
+I need to free up space on my MacOS. Identify files or directories that can be deleted without harm (such as system logs, caches and node_modules directories) and make a list of them with the size of each one. Do not delete anything unless I ask.
+Get-ChildItem $env:USERPROFILE -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { [pscustomobject]@{ GB = [math]::Round((Get-ChildItem $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1GB, 1); Folder = $_.FullName } } | Sort-Object GB -Descending | Select-Object -First 15
+```
+
+Первый промпт для Windows (приём автора с припиской про PowerShell), второй — промпт автора для Mac в его английском переводе. Третья — PowerShell без администратора: 15 самых больших папок в папке пользователя, только читает, идёт около 3 минут; вывод в чат, дальше вглубь — заменить $env:USERPROFILE на $env:LOCALAPPDATA. Удалять самому, по одному пункту, сперва спросив ИИ, что это за папка и вернётся ли она. Встроенное: Параметры → Система → Память → Рекомендации по очистке. У обычного ноутбука цифра будет скромнее, чем у разработчика. Не трогать документы, фото и папки, про которые ИИ не уверен.
+
+### Учти
+
+Mole (github.com/tw93/Mole, 76,5 тыс. звёзд) бесплатная чистилка для Mac и Windows, `mo clean --dry-run` сначала только показывает. Ставить только с GitHub, Homebrew, Scoop или mole.fit, копии на похожих сайтах не Mole. `mo clean` удаляет навсегда, мимо корзины.
+
+### Ссылки
+
+- Источник: https://rafaelf.dev/posts/free-mac-disk-space-with-ai
+- Ролик: https://youtube.com/shorts/O8xr_9OMKxc (Парень освободил на забитом ноутбуке почти девяносто пять гигабайт, просто запретив нейросети удалять хоть один файл.)
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=disk-junk-prompt
+- Эта страница: https://privatekey7.github.io/links/tools/disk-junk-prompt.md
+
+## Строка владельца для CLAUDE.md: Claude перестаёт плодить копии кода
+
+Раздел: Промпты. Добавлен в базу: 2026-11-30.
+Автор: Anthropic (гайд по Fable 5.2); проверка — Декс Хорти, SlopCodeBench, 27.11.2026.
+
+### Что делает
+
+Одна строка в CLAUDE.md говорит агенту, что код его. В тестах Anthropic модель сводила дубли в одну общую функцию в ~75 % прогонов вместо <10 %. У Декса Хорти скопированных строк стало почти ноль в 4 задачах из 6.
+
+### Команды и шаги
+
+```
+You are the owner and long-term maintainer of this codebase, and its design is up to you.
+/init
+```
+
+Первая: строка в CLAUDE.md в корне проекта (или ./.claude/CLAUDE.md), вставлять английский оригинал, его и мерили. /init в Claude Code создаст CLAUDE.md, если файла нет. Выходных токенов на 70–80 % больше, лимит уходит быстрее. Агент сам дописывает тесты и документацию, иногда меняет поведение: смотреть дифф, а не резюме.
+
+### Учти
+
+Для узких правок строку убрать: запрет «No drive-by refactors» её не отменяет. Цифры Anthropic на модели Fable 5.2 и маленьких задачах.
+
+### Ссылки
+
+- Источник: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#say-who-owns-the-code
+- Ролик: https://youtube.com/shorts/kTG8DEPHffU (Четыреста пятьдесят скопированных строк кода сжались до семидесяти двух после одной строчки в правилах.)
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=claude-md-owner-line
+- Эта страница: https://privatekey7.github.io/links/tools/claude-md-owner-line.md
 
 ## Claude Code чинит домашний Wi-Fi
 

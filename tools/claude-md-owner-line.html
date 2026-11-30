@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>Строка владельца для CLAUDE.md: Claude перестаёт плодить копии кода — База AI-инструментов</title>
+<meta name="description" content="Одна строка в CLAUDE.md говорит агенту, что код его">
+<link rel="canonical" href="https://privatekey7.github.io/links/tools/claude-md-owner-line.html">
+<link rel="alternate" type="text/markdown" href="claude-md-owner-line.md">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main class="card">
+<p class="crumbs"><a href="../">База AI-инструментов</a> · Промпты</p>
+<h1>Строка владельца для CLAUDE.md: Claude перестаёт плодить копии кода</h1>
+<p class="meta">Добавлен 2026-11-30 · автор Anthropic (гайд по Fable 5.2); проверка — Декс Хорти, SlopCodeBench, 27.11.2026</p>
+<h2>Что делает</h2>
+<p>Одна строка в CLAUDE.md говорит агенту, что код его. В тестах Anthropic модель сводила дубли в одну общую функцию в ~75 % прогонов вместо &lt;10 %. У Декса Хорти скопированных строк стало почти ноль в 4 задачах из 6.</p>
+<h2>Команды и шаги</h2>
+<pre><code>You are the owner and long-term maintainer of this codebase, and its design is up to you.
+/init</code></pre>
+<p>Первая: строка в CLAUDE.md в корне проекта (или ./.claude/CLAUDE.md), вставлять английский оригинал, его и мерили. /init в Claude Code создаст CLAUDE.md, если файла нет. Выходных токенов на 70–80 % больше, лимит уходит быстрее. Агент сам дописывает тесты и документацию, иногда меняет поведение: смотреть дифф, а не резюме.</p>
+<h2>Учти</h2>
+<p>Для узких правок строку убрать: запрет «No drive-by refactors» её не отменяет. Цифры Anthropic на модели Fable 5.2 и маленьких задачах.</p>
+<h2>Ссылки</h2>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#say-who-owns-the-code">Источник</a></li><li><a href="https://youtube.com/shorts/kTG8DEPHffU">Ролик: Четыреста пятьдесят скопированных строк кода сжались до семидесяти двух после одной строчки в правилах.</a></li><li><a href="https://t.me/privatekey_ai_bot/base?startapp=claude-md-owner-line">Открыть в Telegram</a></li></ul>
+<p class="channel">Новые инструменты с каждым роликом: <a href="https://t.me/privatekey_ai">@privatekey_ai</a></p>
+</main>
+</body>
+</html>

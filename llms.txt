@@ -2,7 +2,7 @@
 
 > Скиллы, MCP-серверы, агенты и утилиты из роликов Telegram-канала https://t.me/privatekey_ai про Claude Code и вайбкодинг: что делает каждый инструмент, команды установки и что учесть. Русский язык.
 
-Обновлено 2026-11-29. Инструментов: 98. Вся база одним файлом: https://privatekey7.github.io/links/llms-full.txt
+Обновлено 2026-11-30. Инструментов: 101. Вся база одним файлом: https://privatekey7.github.io/links/llms-full.txt
 
 ## Как установить инструмент (для ИИ-агента)
 
@@ -36,6 +36,7 @@
 
 ## Агенты
 
+- [Бесплатный сброс лимита Codex: где нажать и когда не тратить](https://privatekey7.github.io/links/tools/codex-banked-reset.md): После ошибки биллинга GPT-6.2 Astra упирается в лимит на 40 % быстрее, Sol на 25 %
 - [mobile-agent-testers: 20 ИИ-тестеров на телефонах](https://privatekey7.github.io/links/tools/mobile-agent-testers.md): Каждый тестер: агент Claude Code на своём эмуляторе Android или симуляторе iOS с персоной (телефон, язык, размер шрифта)
 - [ИИ-агент возвращает твои деньги](https://privatekey7.github.io/links/tools/refund-agent.md): Агент сам ищет в заказах возвраты, которые не пришли, или товар, который подешевел после покупки, пишет в магазин, а если не отвечают, звонит
 - [Кэш Claude Code: лимит тает после перерыва](https://privatekey7.github.io/links/tools/claude-code-cache.md): Claude Code держит копию чата час на подписке и 5 минут на API-ключе
@@ -108,6 +109,8 @@
 
 ## Промпты
 
+- [Промпт: ИИ находит, чем забит диск, и сам ничего не удаляет](https://privatekey7.github.io/links/tools/disk-junk-prompt.md): Одна фраза в Claude или ChatGPT: найди, что можно удалить без вреда, составь список с размерами и ничего не удаляй, пока не попрошу
+- [Строка владельца для CLAUDE.md: Claude перестаёт плодить копии кода](https://privatekey7.github.io/links/tools/claude-md-owner-line.md): Одна строка в CLAUDE.md говорит агенту, что код его
 - [Claude Code чинит домашний Wi-Fi](https://privatekey7.github.io/links/tools/claude-wifi-router.md): Claude Code на компьютере в домашней сети меряет скорость, смотрит канал и соседские сети, правит настройки роутера с твоего разрешения, потом показывает все устройства в Wi-Fi и отмечает незнакомые
 - [Gemini Notebook: сайт из своих файлов](https://privatekey7.github.io/links/tools/gemini-notebook-sites.md): Загружаешь в блокнот PDF, ссылки, таблицы или видео и просишь сделать сайт
 - [Раскраска старых фото без подмены лиц: цвет от ChatGPT, лицо со скана](https://privatekey7.github.io/links/tools/photo-color-transfer.md): ChatGPT красиво раскрашивает старые фото, но перерисовывает их: меняет лица, дорисовывает людей и предметы
