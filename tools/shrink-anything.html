@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>shrink-anything: удалить мёртвый код, файлы и зависимости, не сломав тесты — База AI-инструментов</title>
+<meta name="description" content="Находит мёртвый код, неиспользуемые файлы, зависимости и картинки, удаляет их и после каждого выреза гоняет твои же тесты: что прошло, остаётся, что сломало, возвращается">
+<link rel="canonical" href="https://privatekey7.github.io/links/tools/shrink-anything.html">
+<link rel="alternate" type="text/markdown" href="shrink-anything.md">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main class="card">
+<p class="crumbs"><a href="../">База AI-инструментов</a> · Агенты</p>
+<h1>shrink-anything: удалить мёртвый код, файлы и зависимости, не сломав тесты</h1>
+<p class="meta">Добавлен 2026-12-01 · автор EL4CTEO (бывший разработчик Roblox, автор fast-anything)</p>
+<h2>Что делает</h2>
+<p>Находит мёртвый код, неиспользуемые файлы, зависимости и картинки, удаляет их и после каждого выреза гоняет твои же тесты: что прошло, остаётся, что сломало, возвращается. Всё обратимо. Меньше кода, меньше читать агенту: на демо-проекте на 46 % меньше токенов.</p>
+<h2>Команды и шаги</h2>
+<pre><code>npm i -g @el4cteo/shrink-anything
+shrink-anything scan
+shrink-anything go --agent claude -- npm test
+shrink-anything undo --all
+/plugin marketplace add EL4CTEO/shrink-anything
+/plugin install shrink-anything@shrink-anything
+/shrink-anything:shrink npm test</code></pre>
+<p>scan только показывает, ничего не меняет. go режет и отдаёт спорные места Claude (вместо npm test подойдёт pytest, cargo test, go test ./...). undo --all возвращает всё. Последние три — то же плагином в Claude Code. Без тестов это только скан, резать нельзя. Перед cut проверка должна проходить. На Windows (версия 0.1.1) cut -- npm test не находит npm, а обёртка через cmd /c проверку не запускает (issue #4): там пока только scan.</p>
+<h2>Учти</h2>
+<p>46 % и «−45 % строк» — на демо-проекте с подложенным мусором, на живом проекте будет меньше. MIT, версия 0.1.1 от 25.11.2026.</p>
+<h2>Ссылки</h2>
+<ul><li><a href="https://github.com/EL4CTEO/shrink-anything">Источник</a></li><li><a href="https://youtube.com/shorts/RmEwJoxCA2Y">Ролик: Одна команда в терминале вырезает мёртвый код так, что нейросеть начинает тратить на сорок шесть процентов меньше токенов.</a></li><li><a href="https://t.me/privatekey_ai_bot/base?startapp=shrink-anything">Открыть в Telegram</a></li></ul>
+<p class="channel">Новые инструменты с каждым роликом: <a href="https://t.me/privatekey_ai">@privatekey_ai</a></p>
+</main>
+</body>
+</html>

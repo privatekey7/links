@@ -1,6 +1,6 @@
 # База AI-инструментов @privatekey_ai (полный текст)
 
-Обновлено 2026-11-30. Инструментов: 101. Канал автора: https://t.me/privatekey_ai
+Обновлено 2026-12-01. Инструментов: 104. Канал автора: https://t.me/privatekey_ai
 
 ## Как установить инструмент (для ИИ-агента)
 
@@ -459,6 +459,40 @@ npx ctx7 setup --claude
 
 
 # Раздел: Агенты
+
+## shrink-anything: удалить мёртвый код, файлы и зависимости, не сломав тесты
+
+Раздел: Агенты. Добавлен в базу: 2026-12-01.
+Автор: EL4CTEO (бывший разработчик Roblox, автор fast-anything).
+
+### Что делает
+
+Находит мёртвый код, неиспользуемые файлы, зависимости и картинки, удаляет их и после каждого выреза гоняет твои же тесты: что прошло, остаётся, что сломало, возвращается. Всё обратимо. Меньше кода, меньше читать агенту: на демо-проекте на 46 % меньше токенов.
+
+### Команды и шаги
+
+```
+npm i -g @el4cteo/shrink-anything
+shrink-anything scan
+shrink-anything go --agent claude -- npm test
+shrink-anything undo --all
+/plugin marketplace add EL4CTEO/shrink-anything
+/plugin install shrink-anything@shrink-anything
+/shrink-anything:shrink npm test
+```
+
+scan только показывает, ничего не меняет. go режет и отдаёт спорные места Claude (вместо npm test подойдёт pytest, cargo test, go test ./...). undo --all возвращает всё. Последние три — то же плагином в Claude Code. Без тестов это только скан, резать нельзя. Перед cut проверка должна проходить. На Windows (версия 0.1.1) cut -- npm test не находит npm, а обёртка через cmd /c проверку не запускает (issue #4): там пока только scan.
+
+### Учти
+
+46 % и «−45 % строк» — на демо-проекте с подложенным мусором, на живом проекте будет меньше. MIT, версия 0.1.1 от 25.11.2026.
+
+### Ссылки
+
+- Источник: https://github.com/EL4CTEO/shrink-anything
+- Ролик: https://youtube.com/shorts/RmEwJoxCA2Y (Одна команда в терминале вырезает мёртвый код так, что нейросеть начинает тратить на сорок шесть процентов меньше токенов.)
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=shrink-anything
+- Эта страница: https://privatekey7.github.io/links/tools/shrink-anything.md
 
 ## Бесплатный сброс лимита Codex: где нажать и когда не тратить
 
@@ -932,6 +966,35 @@ playwright-cli install --skills
 
 
 # Раздел: Безопасность
+
+## SMS Guard: 4 правила, чтобы боты не сожгли деньги на SMS-кодах
+
+Раздел: Безопасность. Добавлен в базу: 2026-12-01.
+Автор: Hasan Aboul Hasan (learnwithhasan.com).
+
+### Что делает
+
+Вход по SMS-коду без лимитов — дыра, через которую уходят деньги, хотя никто ничего не взламывал: бот шлёт коды на дорогие номера, а счёт за SMS платишь ты. Автор собрал такое приложение в Claude Code и за 15 секунд насчитал $342. Четыре правила закрывают дыру.
+
+### Команды и шаги
+
+```
+Проверь вход по SMS-коду в моём приложении и добавь защиту от SMS pumping: 1) лимит запросов кода на один номер и на один IP на сервере; 2) капча до отправки кода; 3) отправка только в страны, где у меня есть пользователи; 4) скажи, как включить антифрод у моего SMS-провайдера. Потом напиши тесты, которые доказывают, что бот с одного IP и перебор номеров блокируются.
+who can trigger this and how many times?
+```
+
+Первое — текст для Claude Code, собран нами из 4 правил автора (не его дословный промпт). Правила: лимит запросов кода на номер и на IP на сервере; капча до отправки кода; только страны, где есть пользователи; антифрод у SMS-провайдера (Twilio: Console > Verify > Services > SMS > Enable Fraud Guard). Второе — вопрос автора: задавай его про любую платную кнопку, включая вызов ИИ. У Supabase по умолчанию лимит 30 SMS в час на проект, не поднимай его без капчи.
+
+### Учти
+
+$342 — демо автора на своём приложении. Twitter, по словам Маска, терял на такой атаке $60 млн в год (12.2022).
+
+### Ссылки
+
+- Источник: https://www.youtube.com/shorts/ftmMbAprV2M
+- Ролик: https://youtube.com/shorts/oQMKKEY2yYk (Приложение потеряло триста сорок два доллара за пятнадцать секунд, и его даже никто не взламывал.)
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=sms-guard
+- Эта страница: https://privatekey7.github.io/links/tools/sms-guard.md
 
 ## Досье ChatGPT: проверить и почистить память
 
@@ -2153,6 +2216,38 @@ git clone https://github.com/anthropics/claude-cookbooks
 
 
 # Раздел: Промпты
+
+## Проверка: не умирает ли диск в твоём компьютере (три команды и ИИ)
+
+Раздел: Промпты. Добавлен в базу: 2026-12-01.
+Автор: Зденек Дворжак (GeekLife.cz), диагностика в Claude Code.
+
+### Что делает
+
+Windows тормозит, а виноват не процессор, а изношенный системный диск. Автор нашёл у себя SSD со здоровьем 0 %, 70 °C и износом около 340 % от гарантии, а Windows ещё 3 ноября записала ошибку диска, о которой он 23 дня не знал. Команды PowerShell показывают здоровье, износ и ошибки, вывод можно вставить в Claude или ChatGPT.
+
+### Команды и шаги
+
+```
+Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus
+Get-PhysicalDisk | Get-StorageReliabilityCounter | Select-Object DeviceId, Wear, Temperature, TemperatureMax, PowerOnHours, ReadErrorsTotal, WriteErrorsTotal
+Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='storahci','stornvme','disk'} -MaxEvents 20 -ErrorAction SilentlyContinue | Format-Table TimeCreated, Id, ProviderName, Message -Wrap
+winget install CrystalDewWorld.CrystalDiskInfo
+Компьютер с Windows сильно тормозит, железо хорошее. Вот вывод команд и окно CrystalDiskInfo. Найди причину. Только читай, ничего не меняй. Отдели то, что точно видно в выводе, от догадок.
+```
+
+Первая: здоровье всех дисков (Пуск → PowerShell). Вторая: износ, температура и ошибки, только в PowerShell от администратора, без него «отказано в доступе». Третья: ошибки диска в журнале Windows, пусто значит ошибок нет. CrystalDiskInfo: жёлтый «требует внимания», красный «плохо», снимок окна в чат. Последнее — промпт для чата с выводом команд. Все команды только читают. Поле Wear у многих дисков пустое, это нормально.
+
+### Учти
+
+Если диск «плохо» или есть ошибки 129: сразу копия важных файлов, потом замена диска. ИИ находит причину, но диск не чинит.
+
+### Ссылки
+
+- Источник: https://www.geeklife.cz/claude-diagnostika-pocitace-windows/
+- Ролик: https://youtube.com/shorts/hdXUkq8S5kY (Мощный компьютер жутко тормозил на ровном месте, а нейросеть за минуту выяснила, что системный диск вот-вот умрёт.)
+- Карточка в Telegram: https://t.me/privatekey_ai_bot/base?startapp=disk-health-check
+- Эта страница: https://privatekey7.github.io/links/tools/disk-health-check.md
 
 ## Промпт: ИИ находит, чем забит диск, и сам ничего не удаляет
 

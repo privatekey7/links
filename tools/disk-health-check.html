@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>Проверка: не умирает ли диск в твоём компьютере (три команды и ИИ) — База AI-инструментов</title>
+<meta name="description" content="Windows тормозит, а виноват не процессор, а изношенный системный диск">
+<link rel="canonical" href="https://privatekey7.github.io/links/tools/disk-health-check.html">
+<link rel="alternate" type="text/markdown" href="disk-health-check.md">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main class="card">
+<p class="crumbs"><a href="../">База AI-инструментов</a> · Промпты</p>
+<h1>Проверка: не умирает ли диск в твоём компьютере (три команды и ИИ)</h1>
+<p class="meta">Добавлен 2026-12-01 · автор Зденек Дворжак (GeekLife.cz), диагностика в Claude Code</p>
+<h2>Что делает</h2>
+<p>Windows тормозит, а виноват не процессор, а изношенный системный диск. Автор нашёл у себя SSD со здоровьем 0 %, 70 °C и износом около 340 % от гарантии, а Windows ещё 3 ноября записала ошибку диска, о которой он 23 дня не знал. Команды PowerShell показывают здоровье, износ и ошибки, вывод можно вставить в Claude или ChatGPT.</p>
+<h2>Команды и шаги</h2>
+<pre><code>Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, OperationalStatus
+Get-PhysicalDisk | Get-StorageReliabilityCounter | Select-Object DeviceId, Wear, Temperature, TemperatureMax, PowerOnHours, ReadErrorsTotal, WriteErrorsTotal
+Get-WinEvent -FilterHashtable @{LogName=&#x27;System&#x27;; ProviderName=&#x27;storahci&#x27;,&#x27;stornvme&#x27;,&#x27;disk&#x27;} -MaxEvents 20 -ErrorAction SilentlyContinue | Format-Table TimeCreated, Id, ProviderName, Message -Wrap
+winget install CrystalDewWorld.CrystalDiskInfo
+Компьютер с Windows сильно тормозит, железо хорошее. Вот вывод команд и окно CrystalDiskInfo. Найди причину. Только читай, ничего не меняй. Отдели то, что точно видно в выводе, от догадок.</code></pre>
+<p>Первая: здоровье всех дисков (Пуск → PowerShell). Вторая: износ, температура и ошибки, только в PowerShell от администратора, без него «отказано в доступе». Третья: ошибки диска в журнале Windows, пусто значит ошибок нет. CrystalDiskInfo: жёлтый «требует внимания», красный «плохо», снимок окна в чат. Последнее — промпт для чата с выводом команд. Все команды только читают. Поле Wear у многих дисков пустое, это нормально.</p>
+<h2>Учти</h2>
+<p>Если диск «плохо» или есть ошибки 129: сразу копия важных файлов, потом замена диска. ИИ находит причину, но диск не чинит.</p>
+<h2>Ссылки</h2>
+<ul><li><a href="https://www.geeklife.cz/claude-diagnostika-pocitace-windows/">Источник</a></li><li><a href="https://youtube.com/shorts/hdXUkq8S5kY">Ролик: Мощный компьютер жутко тормозил на ровном месте, а нейросеть за минуту выяснила, что системный диск вот-вот умрёт.</a></li><li><a href="https://t.me/privatekey_ai_bot/base?startapp=disk-health-check">Открыть в Telegram</a></li></ul>
+<p class="channel">Новые инструменты с каждым роликом: <a href="https://t.me/privatekey_ai">@privatekey_ai</a></p>
+</main>
+</body>
+</html>

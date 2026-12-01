@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>SMS Guard: 4 правила, чтобы боты не сожгли деньги на SMS-кодах — База AI-инструментов</title>
+<meta name="description" content="Вход по SMS-коду без лимитов — дыра, через которую уходят деньги, хотя никто ничего не взламывал: бот шлёт коды на дорогие номера, а счёт за SMS платишь ты">
+<link rel="canonical" href="https://privatekey7.github.io/links/tools/sms-guard.html">
+<link rel="alternate" type="text/markdown" href="sms-guard.md">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main class="card">
+<p class="crumbs"><a href="../">База AI-инструментов</a> · Безопасность</p>
+<h1>SMS Guard: 4 правила, чтобы боты не сожгли деньги на SMS-кодах</h1>
+<p class="meta">Добавлен 2026-12-01 · автор Hasan Aboul Hasan (learnwithhasan.com)</p>
+<h2>Что делает</h2>
+<p>Вход по SMS-коду без лимитов — дыра, через которую уходят деньги, хотя никто ничего не взламывал: бот шлёт коды на дорогие номера, а счёт за SMS платишь ты. Автор собрал такое приложение в Claude Code и за 15 секунд насчитал $342. Четыре правила закрывают дыру.</p>
+<h2>Команды и шаги</h2>
+<pre><code>Проверь вход по SMS-коду в моём приложении и добавь защиту от SMS pumping: 1) лимит запросов кода на один номер и на один IP на сервере; 2) капча до отправки кода; 3) отправка только в страны, где у меня есть пользователи; 4) скажи, как включить антифрод у моего SMS-провайдера. Потом напиши тесты, которые доказывают, что бот с одного IP и перебор номеров блокируются.
+who can trigger this and how many times?</code></pre>
+<p>Первое — текст для Claude Code, собран нами из 4 правил автора (не его дословный промпт). Правила: лимит запросов кода на номер и на IP на сервере; капча до отправки кода; только страны, где есть пользователи; антифрод у SMS-провайдера (Twilio: Console &gt; Verify &gt; Services &gt; SMS &gt; Enable Fraud Guard). Второе — вопрос автора: задавай его про любую платную кнопку, включая вызов ИИ. У Supabase по умолчанию лимит 30 SMS в час на проект, не поднимай его без капчи.</p>
+<h2>Учти</h2>
+<p>$342 — демо автора на своём приложении. Twitter, по словам Маска, терял на такой атаке $60 млн в год (12.2022).</p>
+<h2>Ссылки</h2>
+<ul><li><a href="https://www.youtube.com/shorts/ftmMbAprV2M">Источник</a></li><li><a href="https://youtube.com/shorts/oQMKKEY2yYk">Ролик: Приложение потеряло триста сорок два доллара за пятнадцать секунд, и его даже никто не взламывал.</a></li><li><a href="https://t.me/privatekey_ai_bot/base?startapp=sms-guard">Открыть в Telegram</a></li></ul>
+<p class="channel">Новые инструменты с каждым роликом: <a href="https://t.me/privatekey_ai">@privatekey_ai</a></p>
+</main>
+</body>
+</html>

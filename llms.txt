@@ -2,7 +2,7 @@
 
 > Скиллы, MCP-серверы, агенты и утилиты из роликов Telegram-канала https://t.me/privatekey_ai про Claude Code и вайбкодинг: что делает каждый инструмент, команды установки и что учесть. Русский язык.
 
-Обновлено 2026-11-30. Инструментов: 101. Вся база одним файлом: https://privatekey7.github.io/links/llms-full.txt
+Обновлено 2026-12-01. Инструментов: 104. Вся база одним файлом: https://privatekey7.github.io/links/llms-full.txt
 
 ## Как установить инструмент (для ИИ-агента)
 
@@ -36,6 +36,7 @@
 
 ## Агенты
 
+- [shrink-anything: удалить мёртвый код, файлы и зависимости, не сломав тесты](https://privatekey7.github.io/links/tools/shrink-anything.md): Находит мёртвый код, неиспользуемые файлы, зависимости и картинки, удаляет их и после каждого выреза гоняет твои же тесты: что прошло, остаётся, что сломало, возвращается
 - [Бесплатный сброс лимита Codex: где нажать и когда не тратить](https://privatekey7.github.io/links/tools/codex-banked-reset.md): После ошибки биллинга GPT-6.2 Astra упирается в лимит на 40 % быстрее, Sol на 25 %
 - [mobile-agent-testers: 20 ИИ-тестеров на телефонах](https://privatekey7.github.io/links/tools/mobile-agent-testers.md): Каждый тестер: агент Claude Code на своём эмуляторе Android или симуляторе iOS с персоной (телефон, язык, размер шрифта)
 - [ИИ-агент возвращает твои деньги](https://privatekey7.github.io/links/tools/refund-agent.md): Агент сам ищет в заказах возвраты, которые не пришли, или товар, который подешевел после покупки, пишет в магазин, а если не отвечают, звонит
@@ -55,6 +56,7 @@
 
 ## Безопасность
 
+- [SMS Guard: 4 правила, чтобы боты не сожгли деньги на SMS-кодах](https://privatekey7.github.io/links/tools/sms-guard.md): Вход по SMS-коду без лимитов — дыра, через которую уходят деньги, хотя никто ничего не взламывал: бот шлёт коды на дорогие номера, а счёт за SMS платишь ты
 - [Досье ChatGPT: проверить и почистить память](https://privatekey7.github.io/links/tools/chatgpt-memory-check.md): Почти все записи в памяти ChatGPT заводит сам, без твоей просьбы: возраст, доход, город, цели
 - [SkillSpector: сканер скиллов от NVIDIA](https://privatekey7.github.io/links/tools/skillspector.md): Исследование 31 тысячи скиллов: в 26 % уязвимости, у 5,2 % признаки злого умысла
 - [Windows 11 записывает запуск ИИ-агентов: как выключить](https://privatekey7.github.io/links/tools/windows-ai-telemetry.md): В свежей Windows нашёлся список claude.exe, codex.exe, copilot.exe, cursor.exe, antigravity.exe
@@ -109,6 +111,7 @@
 
 ## Промпты
 
+- [Проверка: не умирает ли диск в твоём компьютере (три команды и ИИ)](https://privatekey7.github.io/links/tools/disk-health-check.md): Windows тормозит, а виноват не процессор, а изношенный системный диск
 - [Промпт: ИИ находит, чем забит диск, и сам ничего не удаляет](https://privatekey7.github.io/links/tools/disk-junk-prompt.md): Одна фраза в Claude или ChatGPT: найди, что можно удалить без вреда, составь список с размерами и ничего не удаляй, пока не попрошу
 - [Строка владельца для CLAUDE.md: Claude перестаёт плодить копии кода](https://privatekey7.github.io/links/tools/claude-md-owner-line.md): Одна строка в CLAUDE.md говорит агенту, что код его
 - [Claude Code чинит домашний Wi-Fi](https://privatekey7.github.io/links/tools/claude-wifi-router.md): Claude Code на компьютере в домашней сети меряет скорость, смотрит канал и соседские сети, правит настройки роутера с твоего разрешения, потом показывает все устройства в Wi-Fi и отмечает незнакомые
