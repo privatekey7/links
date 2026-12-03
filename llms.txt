@@ -2,7 +2,7 @@
 
 > Скиллы, MCP-серверы, агенты и утилиты из роликов Telegram-канала https://t.me/privatekey_ai про Claude Code и вайбкодинг: что делает каждый инструмент, команды установки и что учесть. Русский язык.
 
-Обновлено 2026-12-01. Инструментов: 104. Вся база одним файлом: https://privatekey7.github.io/links/llms-full.txt
+Обновлено 2026-12-02. Инструментов: 107. Вся база одним файлом: https://privatekey7.github.io/links/llms-full.txt
 
 ## Как установить инструмент (для ИИ-агента)
 
@@ -15,6 +15,7 @@
 
 ## Скиллы
 
+- [deep-research от Google: глубокий ресёрч в Claude Code одним скиллом](https://privatekey7.github.io/links/tools/google-deep-research-skill.md): Один файл с правилами превращает агента в исследователя: он делит вопрос на 3–5 частей, раздаёт их параллельным субагентам, берёт цифры только из первоисточников и пишет отчёт со ссылками и раздело…
 - [antialgorithm: ИИ без самого среднего ответа](https://privatekey7.github.io/links/tools/antialgorithm.md): Для творческих задач: названия, слоганы, афиши, идеи
 - [App Store Compliance: проверка до отправки](https://privatekey7.github.io/links/tools/app-store-compliance.md): В 2025 Apple отклонила 2 млн заявок из 9,1 млн
 - [Modern Web Guidance: агент пишет современный веб-код](https://privatekey7.github.io/links/tools/modern-web-guidance.md): Навык для кодовых агентов: когда агент пишет веб-код, он подтягивает актуальные приёмы платформы вместо старого JavaScript
@@ -72,6 +73,7 @@
 
 ## Дизайн
 
+- [gridlines: скилл, который выравнивает интерфейс по линиям](https://privatekey7.github.io/links/tools/gridlines.md): Интерфейс от агента выглядит дёшево, потому что иконки и подписи стоят на 2–4 пикселя мимо
 - [diagram-design](https://privatekey7.github.io/links/tools/diagram-design.md): Скилл для ИИ-агента: просишь обычными словами, он рисует схему одним html-файлом в стиле твоего сайта
 - [SkillUI](https://privatekey7.github.io/links/tools/skillui.md): Вытаскивает цвета, шрифты и отступы любого сайта в файл для агента
 
@@ -111,6 +113,7 @@
 
 ## Промпты
 
+- [Промпт: прежде чем покупать новый телефон, покажи ИИ экран батареи](https://privatekey7.github.io/links/tools/iphone-battery-prompts.md): Скриншоты экранов «Аккумулятор» в Claude или ChatGPT и четыре вопроса по порядку: сначала ИИ только описывает экраны, потом ищет, кто работает в фоне, потом объясняет, что сломается, если это выклю…
 - [Проверка: не умирает ли диск в твоём компьютере (три команды и ИИ)](https://privatekey7.github.io/links/tools/disk-health-check.md): Windows тормозит, а виноват не процессор, а изношенный системный диск
 - [Промпт: ИИ находит, чем забит диск, и сам ничего не удаляет](https://privatekey7.github.io/links/tools/disk-junk-prompt.md): Одна фраза в Claude или ChatGPT: найди, что можно удалить без вреда, составь список с размерами и ничего не удаляй, пока не попрошу
 - [Строка владельца для CLAUDE.md: Claude перестаёт плодить копии кода](https://privatekey7.github.io/links/tools/claude-md-owner-line.md): Одна строка в CLAUDE.md говорит агенту, что код его

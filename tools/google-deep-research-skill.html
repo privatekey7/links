@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>deep-research от Google: глубокий ресёрч в Claude Code одним скиллом — База AI-инструментов</title>
+<meta name="description" content="Один файл с правилами превращает агента в исследователя: он делит вопрос на 3–5 частей, раздаёт их параллельным субагентам, берёт цифры только из первоисточников и пишет отчёт со ссылками и раздело…">
+<link rel="canonical" href="https://privatekey7.github.io/links/tools/google-deep-research-skill.html">
+<link rel="alternate" type="text/markdown" href="google-deep-research-skill.md">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main class="card">
+<p class="crumbs"><a href="../">База AI-инструментов</a> · Скиллы</p>
+<h1>deep-research от Google: глубокий ресёрч в Claude Code одним скиллом</h1>
+<p class="meta">Добавлен 2026-12-02 · автор Google (Philipp Schmid, Google DeepMind)</p>
+<h2>Что делает</h2>
+<p>Один файл с правилами превращает агента в исследователя: он делит вопрос на 3–5 частей, раздаёт их параллельным субагентам, берёт цифры только из первоисточников и пишет отчёт со ссылками и разделом «что не подтвердилось». В слепых сравнениях Google отчёты со скиллом выбирали больше чем в 90 % случаев (на Gemini 4 Neon).</p>
+<h2>Команды и шаги</h2>
+<pre><code>/plugin marketplace add google-gemini/demolab
+/plugin install demolab@demolab
+/demolab:deep-research &lt;вопрос&gt;
+codex plugin marketplace add https://github.com/google-gemini/demolab
+codex plugin add demolab@demolab
+npx skills add google-gemini/demolab --skill deep-research</code></pre>
+<p>Первые три: Claude Code (установка и запуск), дальше Codex и любой агент. Сам скилл почти не включается: зови его явно командой или словами «используй скилл deep-research». Для простых вопросов не нужен, только для широких тем и сравнений. Можно без плагина: файл в ~/.claude/skills/deep-research/SKILL.md.</p>
+<h2>Учти</h2>
+<p>Экспериментальный, «not an officially supported Google product». Цифра 90 % от самой Google, замеры на Gemini 4 Neon; на Claude прирост не измерен. Отчёт выходит дольше (минуты) и длиннее.</p>
+<h2>Ссылки</h2>
+<ul><li><a href="https://github.com/google-gemini/demolab/tree/main/skills/deep-research">Источник</a></li><li><a href="https://youtube.com/shorts/cvArOLoJdrs">Ролик: Один короткий файл на пять правил победил в девяти слепых сравнениях из десяти против обычных ответов нейросети.</a></li><li><a href="https://t.me/privatekey_ai_bot/base?startapp=google-deep-research-skill">Открыть в Telegram</a></li></ul>
+<p class="channel">Новые инструменты с каждым роликом: <a href="https://t.me/privatekey_ai">@privatekey_ai</a></p>
+</main>
+</body>
+</html>

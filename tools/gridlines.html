@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>gridlines: скилл, который выравнивает интерфейс по линиям — База AI-инструментов</title>
+<meta name="description" content="Интерфейс от агента выглядит дёшево, потому что иконки и подписи стоят на 2–4 пикселя мимо">
+<link rel="canonical" href="https://privatekey7.github.io/links/tools/gridlines.html">
+<link rel="alternate" type="text/markdown" href="gridlines.md">
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<main class="card">
+<p class="crumbs"><a href="../">База AI-инструментов</a> · Дизайн</p>
+<h1>gridlines: скилл, который выравнивает интерфейс по линиям</h1>
+<p class="meta">Добавлен 2026-12-02 · автор Pritam Paul (@pritamux), продуктовый дизайнер; правила из редизайна Linear (Карри Сааринен) и Apple HIG</p>
+<h2>Что делает</h2>
+<p>Интерфейс от агента выглядит дёшево, потому что иконки и подписи стоят на 2–4 пикселя мимо. Скилл чертит направляющие по сайдбару, панели или меню, находит каждый элемент мимо линии и правит отступы контейнера, пока всё не встанет в пределах 1 px.</p>
+<h2>Команды и шаги</h2>
+<pre><code>npx skills add pritamux/gridlines
+/gridlines line up the settings sidebar
+window.__gridlines()</code></pre>
+<p>Первая ставит скилл (или скопировать папку skills/gridlines/ в ~/.claude/skills/gridlines/). Вторая — запуск в Claude Code, ещё он срабатывает на «alignment pass». Третья без установки: вставить в консоль страницы содержимое probe.js (raw.githubusercontent.com/pritamux/gridlines/main/skills/gridlines/probe.js), затем вызвать. Для фонового аудита со снимком нужен Playwright с Chromium. Меряй на 1440 и 390 px и открой все меню и диалоги, иначе промахи в них не найдутся.</p>
+<h2>Учти</h2>
+<p>Трогает только отступы: цвета, шрифты, высоты строк и размеры кнопок не меняет. MIT, версия от 22.11.2026.</p>
+<h2>Ссылки</h2>
+<ul><li><a href="https://github.com/pritamux/gridlines">Источник</a></li><li><a href="https://youtube.com/shorts/omhwZOG1IIg">Ролик: Сайты после нейросетей вечно выглядят криво на пару пикселей, но один скилл чинит это по красной линейке.</a></li><li><a href="https://t.me/privatekey_ai_bot/base?startapp=gridlines">Открыть в Telegram</a></li></ul>
+<p class="channel">Новые инструменты с каждым роликом: <a href="https://t.me/privatekey_ai">@privatekey_ai</a></p>
+</main>
+</body>
+</html>
